@@ -6,16 +6,18 @@ First and only new step before the frozen pipeline:
     -> prefilter.py -> privacy.py -> pipeline.py -> names.py -> screens
 
 * Scope: gmail.readonly (the app can never send, delete or change mail).
-* Only billing-like emails are fetched (Gmail search below), nothing else.
+* DEMO FENCE: the app only ever reads emails carrying the label "trialwise-demo"
+  (the synthetic ones). Every message is checked again for that label before it is
+  used, so a real email in the same account can never reach the pipeline or the screen.
 * Emails are turned into exactly the same dicts as pipeline.read_mbox(),
   using the pipeline's own get_text(), so the app feeds the frozen pipeline
   the same input as an .mbox export would.
 * Tokens stay on this laptop (token_*.json, git-ignored).
 
 Commands:
-    python gmail_reader.py test        sign in, fetch, print subjects only
-    python gmail_reader.py load-demo   put demo/demo.mbox into the DEMO account
-                                       (separate gmail.insert permission, demo account only)
+    python gmail_reader.py test        sign in, fetch the demo label, print subjects only
+    python gmail_reader.py load-demo   put demo/demo.mbox under the trialwise-demo label
+                                       (separate insert/labels permission, dropped right after)
 
 Needs credentials.json (OAuth client, type "Desktop app") in this folder:
 see SETUP_GOOGLE.md.
@@ -32,10 +34,13 @@ from email.utils import parseaddr, parsedate_to_datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 CREDENTIALS = os.path.join(HERE, "credentials.json")
 SCOPE_READ = ["https://www.googleapis.com/auth/gmail.readonly"]
-SCOPE_INSERT = ["https://www.googleapis.com/auth/gmail.insert"]
+SCOPE_INSERT = ["https://www.googleapis.com/auth/gmail.insert",   # load-demo only
+                "https://www.googleapis.com/auth/gmail.labels"]   # to create the demo label
 
-# "Billing-like": broad on purpose (the pipeline's keyword filter + prefilter decide later),
-# but never social mail, chats or the user's own sent mail.
+DEMO_LABEL = os.environ.get("TRIALWISE_DEMO_LABEL", "trialwise-demo")
+
+# For a real (non-demo) inbox later: "billing-like", broad on purpose (the pipeline's keyword
+# filter + prefilter decide later), never social mail, chats or sent mail. NOT used in the demo.
 BILLING_QUERY = (
     '(trial OR "free trial" OR subscription OR renew OR renews OR renewal OR membership OR billing '
     'OR receipt OR invoice OR payment OR charged OR "price change" OR cancelled OR canceled) '
@@ -128,10 +133,22 @@ def to_email_dict(raw_bytes):
     }
 
 
-def fetch_billing_emails(svc, query=BILLING_QUERY, limit=300, progress=None):
+def demo_label_id(svc):
+    for lab in svc.users().labels().list(userId="me").execute().get("labels", []):
+        if lab.get("name") == DEMO_LABEL:
+            return lab["id"]
+    return None
+
+
+def fetch_billing_emails(svc, query=None, limit=300, progress=None):
+    """Demo: only emails with the trialwise-demo label. Returns [] if the label doesn't exist."""
+    label_id = demo_label_id(svc)
+    if label_id is None:
+        raise RuntimeError(f"No '{DEMO_LABEL}' label in this account: run 'python demo/gmail_reader.py load-demo' first.")
+    query = query or f"label:{DEMO_LABEL}"
     ids, page = [], None
     while len(ids) < limit:
-        r = svc.users().messages().list(userId="me", q=query, pageToken=page,
+        r = svc.users().messages().list(userId="me", q=query, labelIds=[label_id], pageToken=page,
                                         maxResults=min(100, limit - len(ids))).execute()
         ids += [m["id"] for m in r.get("messages", [])]
         page = r.get("nextPageToken")
@@ -140,6 +157,8 @@ def fetch_billing_emails(svc, query=BILLING_QUERY, limit=300, progress=None):
     emails = []
     for i, mid in enumerate(ids, 1):
         m = svc.users().messages().get(userId="me", id=mid, format="raw").execute()
+        if label_id not in m.get("labelIds", []):  # second fence: never use an unlabelled email
+            continue
         emails.append(to_email_dict(base64.urlsafe_b64decode(m["raw"])))
         if progress:
             progress(i, len(ids))
@@ -159,16 +178,18 @@ def emails_from_mbox(path):
 
 
 def load_demo(mbox_path=os.path.join(HERE, "demo.mbox")):
-    """Insert the synthetic emails into the signed-in (DEMO) account, keeping their fake senders."""
+    """Insert the synthetic emails ONLY under the trialwise-demo label (not the inbox), keeping their fake senders."""
     svc = _service(SCOPE_INSERT, "token_insert.json")
+    label_id = demo_label_id(svc) or svc.users().labels().create(userId="me", body={
+        "name": DEMO_LABEL, "labelListVisibility": "labelShow", "messageListVisibility": "show"}).execute()["id"]
     n = 0
     for msg in mailbox.mbox(mbox_path, factory=lambda f: BytesParser(policy=policy.default).parse(f)):
         raw = base64.urlsafe_b64encode(bytes(msg)).decode()
         svc.users().messages().insert(userId="me", internalDateSource="dateHeader",
-                                      body={"raw": raw, "labelIds": ["INBOX", "UNREAD"]}).execute()
+                                      body={"raw": raw, "labelIds": [label_id]}).execute()
         n += 1
     os.remove(os.path.join(HERE, "token_insert.json"))  # drop the write permission right away
-    print(f"{n} synthetic emails inserted into the demo inbox.")
+    print(f"{n} synthetic emails inserted under the '{DEMO_LABEL}' label (not in the inbox).")
 
 
 if __name__ == "__main__":
@@ -177,9 +198,8 @@ if __name__ == "__main__":
         load_demo()
     elif cmd == "test":
         svc = sign_in()
-        print("Signed in as", account_email(svc))
         em = fetch_billing_emails(svc, limit=50)
-        print(f"{len(em)} billing-like emails:")
+        print(f"{len(em)} emails with the '{DEMO_LABEL}' label:")
         for e in em:
             print(" ", e["date"], e["domain"], "|", e["subject"][:70])
     else:

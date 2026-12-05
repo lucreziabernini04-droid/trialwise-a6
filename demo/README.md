@@ -17,6 +17,10 @@ Gmail sign-in (read-only) â†’ gmail_reader.py: fetch billing-like emails      â†
 | `SETUP_GOOGLE.md` | One-time Google Cloud / OAuth testing-mode setup and Demo Day checklist |
 | `run_demo.command` | Double-click launcher (installs, creates demo.mbox, starts the app on localhost:8502) |
 
+**Demo fence:** the reader only queries the `trialwise-demo` label and re-checks each message's
+label, and `load-demo` inserts the synthetic emails only under that label, so real emails in the
+same account are never fetched or shown.
+
 The sidebar shows the pipeline's git tag (`git describe`), so anyone can check the app ran `a7-frozen`.
 
 **Not committed** (.gitignore): `credentials.json`, `token_*.json`, `cache_results.json`,

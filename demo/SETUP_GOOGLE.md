@@ -1,12 +1,17 @@
 # Demo setup: Google sign-in (about 15 minutes, once)
 
-The demo uses **Option A**: our own app + the Gmail API in *testing mode*, on a Gmail
-account made only for the demo. No personal inbox is ever connected.
+The demo uses **Option A**: our own app + the Gmail API in *testing mode*.
 
-## 1. Create the demo Gmail account
-1. In a private browser window, go to accounts.google.com → *Create account* → *For my personal use*.
-2. Suggested name: `trialwise.demo.g8@gmail.com` (any free name works). Use a password only the team knows.
-3. Don't connect it to your phone number if Google lets you skip.
+**Demo fence.** We use Era's account (eruce.aliu03@gmail.com), so the app is fenced to the
+synthetic emails: they are inserted only under a label `trialwise-demo` (not the inbox), the app
+only queries that label, and it re-checks every message's label before using it. Real emails in
+the account are never fetched, sent to the model or shown. The app doesn't display the account
+address; Google's own sign-in screen does, so sign in before the audience is watching.
+(A separate demo account would be cleaner; the fence keeps the same guarantee for the screen.)
+
+## 1. Account
+Google Cloud requires **2-Step Verification** on the account that creates the project
+(myaccount.google.com/signinoptions/twosv).
 
 ## 2. Create the Google Cloud project (use YOUR normal Google account or the demo one)
 1. Go to **console.cloud.google.com** → project picker (top left) → **New project** → name `Trialwise Demo` → Create.
@@ -18,7 +23,8 @@ account made only for the demo. No personal inbox is ever connected.
 2. **Audience → Test users → Add users** → add the demo account (and your own, for testing). Leave the app in **Testing**.
 3. **Data access → Add or remove scopes** → tick
    - `.../auth/gmail.readonly` (the app: read only)
-   - `.../auth/gmail.insert` (only used once, to load the synthetic emails into the demo inbox) → Save.
+   - `.../auth/gmail.insert` and `.../auth/gmail.labels` (only used once, to create the label
+     and load the synthetic emails; the permission is dropped right after) → Save.
 4. **Clients → Create client** → Application type **Desktop app** → name `Trialwise demo laptop` → Create →
    **Download JSON**. Rename the file to `credentials.json` and put it in `trialwise/demo/`.
    Never commit it (it is in .gitignore).
@@ -31,8 +37,9 @@ pip install -r demo/requirements-demo.txt
 python demo/make_demo.py
 python demo/gmail_reader.py load-demo
 ```
-Sign in **as the demo account**. Google shows *"Google hasn't verified this app"*: click
-**Advanced → Go to Trialwise (demo) (unsafe)** → allow. 10 synthetic emails appear in the demo inbox.
+Sign in with the demo account. Google shows *"Google hasn't verified this app"*: click
+**Advanced → Go to Trialwise (demo) (unsafe)** → allow. 10 synthetic emails appear under the
+`trialwise-demo` label (left sidebar in Gmail), not in the inbox.
 
 ## 5. Run the demo
 Double-click `demo/run_demo.command` (or `streamlit run demo/demo_app.py --server.address localhost`).

@@ -63,7 +63,7 @@ if mode.startswith("Live"):
         try:
             svc = gr.sign_in()
             c1, c2 = st.columns([3, 1])
-            c1.success(f"Connected: {gr.account_email(svc)} (read-only)")
+            c1.success(f"Connected (read-only) · demo label '{gr.DEMO_LABEL}' only")
             if c2.button("Disconnect"):
                 gr.sign_out()
                 ss.rows = None
@@ -71,7 +71,8 @@ if mode.startswith("Live"):
         except Exception as e:
             st.error(f"Google sign-in failed: {e}")
     else:
-        st.write("Trialwise only reads billing-like emails. It can't send, delete or change anything.")
+        st.write("Trialwise only reads billing-like emails. It can't send, delete or change anything. "
+                 "For this demo it reads only the synthetic emails in the 'trialwise-demo' label.")
         if st.button("🔐 Connect Gmail", type="primary"):
             with st.spinner("Opening Google sign-in in your browser…"):
                 try:
