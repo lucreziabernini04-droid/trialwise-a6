@@ -1,21 +1,28 @@
-   .env
-   .env.*
-   *.mbox
-   *.mbox/
-   *.csv
-   *.jsonl
-   run_log.json
-   feasibility_summary.json
-   sent_preview*
-   labels*
-   results*
-   pilot_log*
-   pricing_log*
-   !summaries/
-   !summaries/*.json
-   .venv/
-   venv/
-   __pycache__/
-   *.pyc
-   .DS_Store
-   .streamlit/secrets.toml
+.env
+.env.*
+*.mbox
+*.mbox/
+*.csv
+*.jsonl
+run_log.json
+feasibility_summary.json
+sent_preview*
+labels*
+results*
+pilot_log*
+pricing_log*
+!summaries/
+!summaries/*.json
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.streamlit/secrets.toml
+# Gmail login files for the app (they give access to your inbox)
+credentials.json
+client_secret*.json
+token.json
+token.pickle
+# front-end build files
+node_modules/
