@@ -17,6 +17,9 @@ CORRECTIONS = os.path.join(HERE, "corrections.json")
 ACTIONS = os.path.join(HERE, "actions_log.csv")
 
 UNKNOWN_HINTS = ("*", "unknown", "paygate", "payment", "merchant", "svc")
+# A "name" that is only a generic word (e.g. "MEDIA" from a card descriptor) is not a service.
+GENERIC_NAMES = {"media", "service", "services", "payment", "payments", "merchant", "online", "digital",
+                 "store", "shop", "app", "apps", "subscription", "subscriptions", "billing", "receipt"}
 
 
 class PipelineMissing(RuntimeError):
@@ -94,7 +97,7 @@ def _date(v):
 
 def is_unknown_service(name):
     n = (name or "").strip().lower()
-    return not n or any(h in n for h in UNKNOWN_HINTS)
+    return not n or n in GENERIC_NAMES or any(h in n for h in UNKNOWN_HINTS)
 
 
 def load_corrections():
