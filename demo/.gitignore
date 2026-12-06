@@ -1,0 +1,6 @@
+credentials.json
+token_*.json
+cache_results.json
+corrections.json
+actions_log.csv
+__pycache__/
