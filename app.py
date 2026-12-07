@@ -169,7 +169,7 @@ with tab4:
         base["analysed"] = df["event_type"].notna() & (df["event_type"].astype(str) != "")
         base = base.rename(columns={"is_subscription_related": "model_says"})
         if os.path.exists(LABELS):
-            old = pd.read_csv(LABELS, dtype=str).fillna("")
+            old = pd.read_csv(LABELS, dtype=str, keep_default_na=False).fillna("")  # keep "n/a" labels as text
             base = base.merge(old, on="id", how="left")
         for col, default in [("truth", "?"), ("service_ok", ""), ("price_ok", ""), ("date_ok", ""), ("note", "")]:
             if col not in base:
