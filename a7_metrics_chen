@@ -9,8 +9,8 @@
  "price_ok": 129,
  "date_ok": 129,
  "rules_tp": 141,
- "rules_flagged": 232,
+ "rules_flagged": 174,
  "months": 23.6,
- "tokens": 215304,
+ "tokens": 161646,
  "dev": 0
 }
