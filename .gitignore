@@ -26,3 +26,7 @@ token.json
 token.pickle
 # front-end build files
 node_modules/
+
+!.env.example
+# aggregated results folder (counts only) is published
+!results/

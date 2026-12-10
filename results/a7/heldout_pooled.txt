@@ -1,0 +1,12 @@
+# A7 metric - pooled over 2 inboxes (a7_metrics_jacob.json, a7_metrics_tobias.json)
+
+PRIMARY  all fields correct: 38/40 = 95% (95% CI 83%-99%)   bar: lower bound > 70%
+         recall:             40/43 = 93% (95% CI 81%-98%)   floor: >= 80%
+         -> SUCCESS
+
+Supporting
+  precision:                 40/54 = 74% (95% CI 61%-84%)
+  service right product:     39/40 = 98% (95% CI 87%-100%)
+  price correct:             39/40 = 98% (95% CI 87%-100%)
+  charge date correct:       40/40 = 100% (95% CI 91%-100%)
+  rules-only baseline:       recall 42/43 = 98% (95% CI 88%-100%), precision 42/765 = 5% (95% CI 4%-7%) (keyword filter flags everything it passes; it extracts no service, price or date)
