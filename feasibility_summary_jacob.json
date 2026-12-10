@@ -1,0 +1,31 @@
+{
+  "labelled": 628,
+  "tp": 9,
+  "fp": 4,
+  "fn": 0,
+  "tn": 615,
+  "missed_by_filter": 0,
+  "recall": 1.0,
+  "precision": 0.6923076923076923,
+  "f1": 0.8181818181818182,
+  "fields": {
+    "service_ok": {
+      "ok": 9,
+      "judged": 9
+    },
+    "price_ok": {
+      "ok": 3,
+      "judged": 4
+    },
+    "date_ok": {
+      "ok": 5,
+      "judged": 5
+    }
+  },
+  "cost": {
+    "usd_per_email": 0.00019382095588235294,
+    "emails_per_month": 21.296703296703296,
+    "usd_per_user_month": 0.00412774739010989
+  },
+  "exported_at": "2026-12-10T09:11:00"
+}

@@ -1,0 +1,16 @@
+{
+ "tp": 9,
+ "fp": 4,
+ "fn": 0,
+ "alerts_judged": 9,
+ "alerts_unjudged": 0,
+ "all_ok": 8,
+ "service_ok": 9,
+ "price_ok": 8,
+ "date_ok": 9,
+ "rules_tp": 9,
+ "rules_flagged": 510,
+ "months": 24.0,
+ "tokens": 263902,
+ "dev": 0
+}
