@@ -23,13 +23,13 @@ run about 30 min unattended, labelling about 1 hour). The commands below are for
 
 ## 1. Export the emails
 
-Follow **section 1 of [README.md](README.md)**: a Gmail search with the words for the inbox's
+Follow **section 1 of [docs/running_the_pipeline.md](docs/running_the_pipeline.md)**: a Gmail search with the words for the inbox's
 languages, everything labelled `trialwise`, about 30 tricky emails added (orders, shipping,
 newsletters), then only that label exported from takeout.google.com. The result is a `.mbox` file.
 
 ## 2. Groq account
 
-Follow **section 2 of the README**: a free API key, with **Global ZDR** (zero data retention) turned on.
+Follow **section 2 of docs/running_the_pipeline.md**: a free API key, with **Global ZDR** (zero data retention) turned on.
 
 ## 3. Get the frozen version
 
@@ -37,7 +37,7 @@ Follow **section 2 of the README**: a free API key, with **Global ZDR** (zero da
 2. **Code → Download ZIP**, then unzip it.
 3. Create a folder (e.g. `~/Desktop/trialwise`) containing `pipeline.py`, `names.py`, `privacy.py`,
    `prefilter.py`, `error_analysis.py`, `app.py`, `requirements.txt` and the `.mbox` export.
-4. Follow **section 3 of the README** (create `.venv`, install the requirements, write `.env`).
+4. Follow **section 3 of docs/running_the_pipeline.md** (create `.venv`, install the requirements, write `.env`).
 5. Check the version:
    ```bash
    shasum pipeline.py names.py privacy.py prefilter.py
@@ -52,7 +52,7 @@ python pipeline.py your_export.mbox --dry-run
 open -e sent_preview.jsonl
 ```
 
-Run the checks in **section 4 of the README** (own name, address, phone number, other people's names).
+Run the checks in **section 4 of docs/running_the_pipeline.md** (own name, address, phone number, other people's names).
 Fix anything personal with `MY_NAMES` / `EXCLUDE_DOMAINS` and repeat the dry run until it is clean.
 
 **Record for the redaction audit** (counts only, never the data itself): how many personal items the
@@ -76,7 +76,7 @@ are skipped.
 streamlit run app.py --server.address localhost
 ```
 
-In the tab **Feasibility check** (details in **section 6 of the README**):
+In the tab **Feasibility check** (details in **section 6 of docs/running_the_pipeline.md**):
 
 1. **Every** row: "Truly a subscription?" → `yes` (a trial or subscription the person really had:
    started, ending, renewing, charged, cancelled, price change) or `no` (ads, newsletters, everything else).
