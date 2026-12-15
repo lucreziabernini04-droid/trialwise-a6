@@ -1,9 +1,8 @@
 # A7 decision criteria
 
-**These are the criteria we presented and froze in the A6 deck** (slide 17 "How we will know it
-worked" and the appendix "Re-test criteria, frozen before the run"). This file only writes them down
-next to the code and fixes the details needed to compute them. It is committed on Sun 6 Dec 2026,
-**before** the held-out inboxes (Jakub, Tobias) are run; the git history is the proof.
+These are the criteria presented in the A6 deck (slide 17 "How we will know it worked" and the
+appendix "Re-test criteria"). This file sets them next to the code, with the reasons and sources
+behind each threshold and the details needed to compute them.
 
 ## What is tested
 
@@ -26,8 +25,7 @@ next to the code and fixes the details needed to compute them. It is committed o
 
 Examples (A6 appendix): with 50 alerts, success needs 42+ correct, failure is 28 or fewer.
 
-In A6 we called 70% and 80% "team decisions". The thresholds do not change; this is the reasoning
-behind them.
+The reasons and sources behind each threshold:
 
 **Why 70% of alerts fully correct**
 
@@ -59,14 +57,14 @@ behind them.
    demanding for inboxes the pipeline has never seen, without making the test impossible. Above the
    floor, the primary metric decides.
 
-## Definitions (fixed before the held-out run)
+## Definitions
 
 - **Alert:** an email the system flags that is a real subscription event (started, ending, renewing,
   charged, cancelled, price change). False alarms are measured by precision (supporting KPI), as in
   the receipt benchmark the bar is based on, where every item is a real receipt.
 - **Service correct:** the right product, as the user would recognise it ("Spotify Premium" for
-  "Spotify" is correct; "Apple" for "iCloud+" is not). Rule in `names.same_product`, written on 1 Dec,
-  before this test. The exact-wording score is reported too.
+  "Spotify" is correct; "Apple" for "iCloud+" is not). Rule in `names.same_product`. The exact-wording
+  score is reported too.
 - **Price / date correct:** labelled `ok`, or `n/a` when the email does not contain it and the model
   left it empty. `wrong` is wrong.
 - **Recall:** real subscription emails found / all real subscription emails, pooled over the held-out inboxes.
@@ -105,7 +103,8 @@ the accuracy.
 
 ## References
 
-Braintrust Team. (2026). Receipt extraction benchmark (as cited in our A6 deck).
+Braintrust Team. (2026, October 2). *How to score individual fields in LLM document extraction*.
+https://www.braintrust.dev/articles/how-to-score-individual-fields-in-llm-document-extraction
 
 Dixon, S. R., & Wickens, C. D. (2006). Automation reliability in unmanned aerial vehicle control: A
 reliance-compliance model of automation dependence in high workload. *Human Factors, 48*(3), 474–486.
