@@ -24,7 +24,8 @@ https://docs.google.com/forms/d/e/1FAIpQLScu8ybLUOWRyKkoUFnnGrjrQiAmE-dRJUVSTXFx
 **Build-to-Learn card, frozen before testing.** Eligible: at least one free trial in the last 12 months and
 tracks trials by hand. Metric: Allow rate = Allow ÷ eligible people who pressed a button.
 Frozen minimum n = 15: Success ≥ 8 Allow · Failure ≤ 1 · Inconclusive 2–7.
-Why 30%: close to the median opt-in for Apple's App Tracking Transparency prompt (29%, AppsFlyer 2021).
+Why 30%: close to the median opt-in for Apple's App Tracking Transparency prompt (29% per app in AppsFlyer's data;
+Rosenfelder, 2021). Full references: [docs/journey.md](../../docs/journey.md#references).
 
 **Result.** 22 approached → 22 agreed → 16 eligible → 16 decided → **10 Allow = 63% (95% CI 39–82%): Success.**
 Top reason for Not now: privacy or trust (3 of 6). Star plot: Value 2 → 3, Ethics 2 → 3.
