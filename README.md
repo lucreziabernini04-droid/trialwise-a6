@@ -27,7 +27,7 @@ when the result justified it. Decision criteria were fixed before every test.
 | A6 | Can the system deliver? | Recall 95% dev; 47% and 92% on unseen inboxes; service name right 39% | Path B: de-risk the model |
 | A7 | Is it ready for the next step? | Frozen pipeline on 2 never-seen inboxes: 38/40 alerts fully right = 95% (CI 83–99%), recall 93%, 2 of 2 privacy audits clean | Success: ready for a limited pilot |
 
-Every row, with criteria, limits and links to the evidence: **[docs/journey.md](docs/journey.md)**.
+Every row, with its decision criteria, their sources and links to the evidence: **[docs/journey.md](docs/journey.md)**.
 
 ## What is in this repository
 
