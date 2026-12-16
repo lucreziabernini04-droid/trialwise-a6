@@ -2,7 +2,7 @@
 
 The demo uses **Option A**: our own app + the Gmail API in *testing mode*.
 
-**Demo fence.** We use Era's account (eruce.aliu03@gmail.com), so the app is fenced to the
+**Demo fence.** We use Era's Gmail account, so the app is fenced to the
 synthetic emails: they are inserted only under a label `trialwise-demo` (not the inbox), the app
 only queries that label, and it re-checks every message's label before using it. Real emails in
 the account are never fetched, sent to the model or shown. The app doesn't display the account
