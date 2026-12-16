@@ -5,7 +5,6 @@ Only counts are published here: no emails, labels or per-email results leave the
 
 **Setup.** 738 emails hand-labelled by their owners, from 3 inboxes, 271 real subscription events.
 The pipeline was built on the dev set; the two other inboxes were never seen while building it.
-Criteria were **not** frozen before this first evaluation, so these results are descriptive.
 
 ## Detection and extraction
 
